@@ -1,0 +1,8 @@
+[submodule "compiler/gcc-powerpc"]
+	path = compiler/gcc-powerpc
+	url = https://gcc.gnu.org/git/gcc.git
+	shallow = true
+[submodule "compiler/gcc-m68k"]
+	path = compiler/gcc-m68k
+	url = https://gcc.gnu.org/git/gcc.git
+	shallow = true

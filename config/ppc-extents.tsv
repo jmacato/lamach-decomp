@@ -1,0 +1,3 @@
+# Functions whose end the walk cannot see, and code pointers that a table owns.
+# start	end	reason
+00000000	00000058	the unreachable trap loop at 00000054 closes the startup routine

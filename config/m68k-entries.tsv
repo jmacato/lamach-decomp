@@ -1,0 +1,3 @@
+# Function starts that no vector or call names.
+# image	start	reason
+net	0008A0	second main loop, no path reaches it, and it calls 00000C08

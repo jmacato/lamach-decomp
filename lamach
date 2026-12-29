@@ -1,0 +1,5 @@
+#!/bin/bash
+# lamach <command> [<argument>...]: builds the tool in tools/lamach and runs one command. Without a command, it prints the list.
+cd "$(dirname "$0")" || exit 1
+cargo build --release --quiet --manifest-path tools/lamach/Cargo.toml --target-dir tools/lamach/target || exit 1
+exec tools/lamach/target/release/lamach "$@"

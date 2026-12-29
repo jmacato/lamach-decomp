@@ -1,0 +1,97 @@
+#include "translate.h"
+#include "light.h"
+
+#define FOG_NONE { { 0.0f, 0.0f, 0.0f }, 0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.5f, 0.5f, 1.0f, 1.0f, 1.0f, 0.0f }
+
+const Fog fog_los_angeles[32] = {
+    {
+        { 0.0f, 0.0f, 0.0f }, 0.0f, 10001.032f,
+        0.8048763f, 0.5f, -0.002557494f, 0.5f, 0.5f,
+        1.0f, 0.96304065f, 0.92916214f, 0.0f
+    },
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+};
+
+const Fog fog_attract[32] = {
+    {
+        { 0.0f, 0.0f, 0.0f }, 0.0f, 1240.7582f,
+        0.40145394f, 0.5f, -0.0013563102f, 0.5f, 0.5f,
+        1.0f, 0.9846032f, 0.96304065f, 0.0f
+    },
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+};
+
+const Fog fog_yosemite[32] = {
+    {
+        { 19903.494f, 158.91563f, 14937.834f }, 3003.4788f, 1634.575f,
+        0.4864789f, 0.5f, -0.0028323352f, 0.5f, 0.5f,
+        0.015399867f, 0.01847984f, 0.012319894f, 0.0030799734f
+    },
+    {
+        { 174.4328f, -1050.6592f, 2522.5195f }, 800.6923f, 1620.8181f,
+        1.0f, 0.5f, -0.0029713942f, 0.5f, 0.5f,
+        0.86140794f, 1.0f, 0.8614047f, 0.40346056f
+    },
+    {
+        { -1123.1849f, -962.6265f, 2884.7092f }, 153.7123f, 474.31134f,
+        0.0f, 0.5f, 0.0f, 0.5f, 0.5f,
+        1.0f, 1.0f, 1.0f, 0.2433153f
+    },
+    {
+        { -1128.3123f, -1124.1975f, 3345.178f }, 209.36646f, 1890.892f,
+        1.0f, 0.5f, -0.0077592162f, 0.5f, 0.5f,
+        1.0f, 0.8306476f, 0.14123861f, 0.61290383f
+    },
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+};
+
+const Fog fog_alcatraz[32] = {
+    {
+        { 0.0f, 0.0f, 0.0f }, 0.0f, 2004.048f,
+        0.801812f, 0.5f, 0.0035751094f, 0.5f, 0.5f,
+        0.8556025f, 0.90144235f, 0.9507212f, 0.0f
+    },
+    {
+        { 0.0f, 0.0f, 0.0f }, 0.0f, 125085.98f,
+        1.0f, 0.5f, 0.0005299477f, 0.5f, 0.5f,
+        1.0f, 1.0f, 1.0f, 0.0f
+    },
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+};
+
+const Fog fog_valley_of_fire[32] = {
+    {
+        { 0.0f, 0.0f, 0.0f }, 0.0f, 50033.074f,
+        0.8634309f, 0.49384004f, -0.000025476613f, 0.5f, 0.5f,
+        1.0f, 0.8090482f, 0.40560746f, 0.0f
+    },
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+};
+
+const Fog fog_spare[32] = {
+    {
+        { 0.0f, 0.0f, 0.0f }, 0.0f, 1001.22974f,
+        1.0f, 0.5f, -0.07002599f, 0.5f, 0.5f,
+        0.0f, 0.8028834f, 1.0f, 0.0f
+    },
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+    FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE, FOG_NONE,
+};
+

@@ -1,0 +1,30 @@
+# Ranges in the 68000 images that are not instructions.
+# image	start	end	kind	reason
+sound	600000	600120	data	exception vectors and version string
+sound	6002D4	6002E8	data	table read through a1 at 00600292
+sound	600396	6003B6	data	table read through a1 at 0060037E
+sound	601042	601082	data	32 rate halfwords, read at 00600CFC and 006038CC
+sound	601422	6014C4	table	81 command offsets, bound 0x50 compared at 0060140C
+sound	60273C	60275C	table	16 command offsets, ends at its lowest target
+sound	602EC0	602EF8	table	28 command offsets, bound 28 compared at 00602EB0
+sound	603B22	680000	data	pitch, volume and sample tables, then sequence data
+net	000000	000100	data	exception vectors
+net	000100	000800	data	fill, with four halfwords at 00000200
+net	000D94	000DF8	data	ten-byte register records, read through a1 at 00000D80
+net	001214	001224	data	8 output halfwords, indexed at 00001200
+net	001302	001800	pad	zero fill before the exception handlers
+net	001808	001810	pad	zero fill between handlers
+net	001818	001820	pad	zero fill between handlers
+net	001828	001830	pad	zero fill between handlers
+net	001838	001840	pad	zero fill between handlers
+net	001848	001850	pad	zero fill between handlers
+net	001858	001860	pad	zero fill between handlers
+net	001868	001870	pad	zero fill between handlers
+net	001878	001880	pad	zero fill between handlers
+net	001888	001890	pad	zero fill between handlers
+net	001898	0018A0	pad	zero fill between handlers
+net	0018CA	002000	pad	zero fill before the level 5 handler
+net	00204E	002100	pad	zero fill before the level 6 handler
+net	00214C	002400	pad	zero fill before the level 4 handler
+net	00245A	002600	pad	zero fill before the level 3 handler
+net	002602	002800	pad	zero fill before the level 2 handler

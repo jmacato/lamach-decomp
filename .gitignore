@@ -1,0 +1,6 @@
+/asm/
+/build/
+/rom/
+/tools/lamach/target/
+*.zip
+.DS_Store

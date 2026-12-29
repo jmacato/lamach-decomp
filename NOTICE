@@ -1,0 +1,12 @@
+L.A. Machineguns decompilation
+Copyright (c) 2026 Jumar Macato
+
+This project is licensed under the GNU Affero General Public License, version 3 only (SPDX: AGPL-3.0-only). See LICENSE. The license covers the code in src and include.
+
+If you distribute a modified version, or run one for users over a network, you must release its source under the same license.
+
+These parts keep their own licenses:
+- The submodules compiler/gcc-powerpc and compiler/gcc-m68k are GCC. Most of their files are under the GNU General Public License, version 2 or later. Some files have a different notice or none.
+- compiler/gcc-powerpc.patch, compiler/gcc-m68k.patch and compiler/xm-host.h are changes and additions to GCC. Their license is the GNU General Public License, version 2 or later (SPDX: GPL-2.0-or-later). Its text is in compiler/gcc-m68k/gcc/COPYING.
+
+The name L.A. Machineguns and the original game, with its artwork and data, belong to Sega. This license gives no rights to them. This project has no connection to Sega.

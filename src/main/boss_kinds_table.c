@@ -1,0 +1,220 @@
+#include "translate.h"
+#include "boss.h"
+
+#define PART_FREE (BOSS_PART_FREE_X | BOSS_PART_FREE_Y | BOSS_PART_FREE_Z)
+
+const BossKind boss_kinds[] = {
+    /* Yosemite */
+    {
+        boss_yosemite_draw,
+        { boss_yosemite_models, boss_yosemite_models, boss_yosemite_models, boss_yosemite_models },
+        {
+            10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+        },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, BOSS_PART_AIM_Z, BOSS_PART_AIM_Z },
+        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+        boss_yosemite_motions,
+        22,
+        boss_yosemite_collision,
+        BOSS_MODE_YOSEMITE,
+        600,
+        5000,
+    },
+    /* Yosemite, right arm */
+    {
+        0,
+        {
+            boss_yosemite_right_arm_models,
+            boss_yosemite_right_arm_models,
+            boss_yosemite_right_arm_models,
+            boss_yosemite_right_arm_models,
+        },
+        { 10, 10, 10, 10, 10, 10 },
+        { 0 },
+        { 1, 1, 1, 1, 1, 1 },
+        boss_yosemite_right_arm_motions,
+        6,
+        boss_yosemite_right_arm_collision,
+        BOSS_MODE_YOSEMITE_RIGHT_ARM,
+        80,
+        1000,
+    },
+    /* Yosemite, left arm */
+    {
+        0,
+        {
+            boss_yosemite_left_arm_models,
+            boss_yosemite_left_arm_models,
+            boss_yosemite_left_arm_models,
+            boss_yosemite_left_arm_models,
+        },
+        { 10, 10, 10, 10, 10, 10 },
+        { 0 },
+        { 1, 1, 1, 1, 1, 1 },
+        boss_yosemite_left_arm_motions,
+        6,
+        boss_yosemite_left_arm_collision,
+        BOSS_MODE_YOSEMITE_LEFT_ARM,
+        80,
+        1000,
+    },
+    /* Yosemite, right launcher */
+    {
+        0,
+        {
+            boss_yosemite_right_launcher_models,
+            boss_yosemite_right_launcher_models,
+            boss_yosemite_right_launcher_models,
+            boss_yosemite_right_launcher_models,
+        },
+        { 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10 },
+        { 0 },
+        { 0 },
+        boss_yosemite_launcher_1_motions,
+        13,
+        boss_yosemite_right_launcher_collision,
+        BOSS_MODE_YOSEMITE_RIGHT_LAUNCHER,
+        10,
+        1000,
+    },
+    /* Yosemite, left launcher */
+    {
+        0,
+        {
+            boss_yosemite_left_launcher_models,
+            boss_yosemite_left_launcher_models,
+            boss_yosemite_left_launcher_models,
+            boss_yosemite_left_launcher_models,
+        },
+        { 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10 },
+        { 0 },
+        { 0 },
+        boss_yosemite_launcher_2_motions,
+        13,
+        boss_yosemite_left_launcher_collision,
+        BOSS_MODE_YOSEMITE_LEFT_LAUNCHER,
+        10,
+        1000,
+    },
+    /* Aircraft */
+    {
+        boss_aircraft_draw,
+        {
+            boss_aircraft_models,
+            boss_aircraft_models,
+            boss_aircraft_broken_models,
+            boss_aircraft_broken_models,
+        },
+        { 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 10, 10, 20, 20, 20, 20, 20 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, PART_FREE, PART_FREE },
+        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1 },
+        boss_aircraft_motions,
+        19,
+        boss_aircraft_collision,
+        BOSS_MODE_AIRCRAFT,
+        600,
+        10000,
+    },
+    /* Aircraft, right engine */
+    {
+        0,
+        {
+            boss_aircraft_right_engine_models,
+            boss_aircraft_right_engine_models,
+            boss_aircraft_right_engine_broken_models,
+            boss_aircraft_right_engine_broken_models,
+        },
+        { 100, 100, 100 },
+        { 0 },
+        { 1, 1, 1 },
+        boss_aircraft_right_engine_motions,
+        3,
+        boss_aircraft_right_engine_collision,
+        BOSS_MODE_AIRCRAFT_RIGHT_ENGINE,
+        40,
+        2000,
+    },
+    /* Aircraft, left engine */
+    {
+        0,
+        {
+            boss_aircraft_left_engine_models,
+            boss_aircraft_left_engine_models,
+            boss_aircraft_left_engine_broken_models,
+            boss_aircraft_left_engine_broken_models,
+        },
+        { 100, 100, 100 },
+        { 0 },
+        { 1, 1, 1 },
+        boss_aircraft_left_engine_motions,
+        3,
+        boss_aircraft_left_engine_collision,
+        BOSS_MODE_AIRCRAFT_LEFT_ENGINE,
+        40,
+        2000,
+    },
+    /* Drone */
+    {
+        boss_targets_draw,
+        { boss_drone_models, boss_drone_models, boss_drone_models, boss_drone_models },
+        { 10, 10, 10, 10, 10, 10, 10, 10, 10, 10 },
+        { 0 },
+        { 2, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+        boss_drone_motions,
+        10,
+        boss_drone_collision,
+        BOSS_MODE_DRONE,
+        8,
+        100,
+    },
+    /* Vehicle */
+    {
+        0,
+        { 0, 0, 0, 0 },
+        { 0 },
+        { 0 },
+        { 0 },
+        0,
+        0,
+        0,
+        BOSS_MODE_VEHICLE,
+        1,
+        0,
+    },
+    /* Walker */
+    {
+        boss_walker_draw,
+        { boss_walker_models, boss_walker_models, boss_walker_broken_models, boss_walker_models },
+        { 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 },
+        { 0, 0, 0, 0, 0, 0, 0, 0, 0, BOSS_PART_FREE_Y, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, BOSS_PART_FREE_Y },
+        { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+        boss_vegas_motions,
+        21,
+        boss_walker_collision,
+        BOSS_MODE_WALKER_FALL,
+        150,
+        6000,
+    },
+    /* Yosemite, missile */
+    {
+        boss_targets_draw,
+        {
+            boss_yosemite_missile_models,
+            boss_yosemite_missile_models,
+            boss_yosemite_missile_models,
+            boss_yosemite_missile_models,
+        },
+        { 10, 10, 10 },
+        { 0 },
+        { 2, 1, 1 },
+        boss_yosemite_missile_motions,
+        3,
+        boss_yosemite_missile_collision,
+        BOSS_MODE_YOSEMITE_MISSILE,
+        5,
+        100,
+    },
+};
+
+const s32 boss_kind_count = sizeof boss_kinds / sizeof boss_kinds[0];
+

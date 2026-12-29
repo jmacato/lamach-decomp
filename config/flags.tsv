@@ -1,0 +1,3 @@
+# start	end	flags (the last line that contains an address applies)
+00000000	FFFFFFFF	-O1
+000B6A60	000BDEFC	-O2

@@ -1,0 +1,51 @@
+# Ranges in the PowerPC images that are not PowerPC instructions. Everything else must tile into functions.
+# start	end	kind	reason
+00000178	00000188	data	board jumper lookup, indexed by lbzx at 00000158 and 00000160
+000001E0	00000200	pad	zero fill before the next exception vector
+000003EC	00000400	data	saved r1, msr and nesting words, written through r2 at 0000093C-00000948
+000004F8	00000500	pad	zero fill before the next exception vector
+000005B8	00000600	data	low-memory words between vectors
+00000604	00000690	pad	zero fill after a one-word vector
+000006EC	00000700	data	low-memory variables, for example 000006EC and 000006F6
+00000704	00000800	data	low-memory variables, for example 000007F4 and 000007F8
+00000898	00000900	pad	zero fill before the next exception vector
+000009A0	00000C00	pad	FF and zero fill before the next exception vector
+00000C18	00000D00	data	low-memory words and a float table at 00000CAC
+00000D04	00001000	data	low-memory variables, for example 00000E94 and 00000F50
+00001078	00001100	data	16 segment register values, loaded by lwzu at 00001034
+0000111C	00001200	pad	zero fill before the next exception vector
+0000121C	00001300	data	low-memory variables, for example the matrix stack pointer at 00001258
+00001308	00001400	pad	zero fill before the next exception vector
+00001404	000016F0	data	low-memory variables and float constants from 00001554, read through r2
+000B1FA8	000B4DC0	data	Real3D polygon records with 0440, 0840 and 0C40 headers
+000BC5BC	000BC97C	data	matrix stack, 20 entries of 48 bytes, base set at 000BC984
+000BCAB0	000BCAE0	data	scratch matrix, base set at 000BCA6C
+000C2020	000C2060	pointers	16 code pointers, indexed by lwzx at 000C1CF4
+000C282C	000C2830	data	size of the network board program, read at 000C27B0
+000C2830	000C5050	m68k	network board 68000 program, copied to C0020000 at 000C27B8
+000C6244	000C6264	data	8 float constants, base set at 000C6224
+000C6340	000C6370	data	12 float constants, base set at 000C6298
+000C6580	000C65D4	data	21 float constants, base set at 000C6508
+000C6624	000C662C	data	2 float constants, base set at 000C65E0
+FFF00000	FFF00100	data	boot header and copy descriptors, read from FFF0004C
+FFF00164	FFF00200	pad	zero fill before the next exception vector
+FFF00254	FFF00300	pad	zero fill before the next exception vector
+FFF00384	FFF00400	pad	zero fill before the next exception vector
+FFF00408	FFF00500	data	table after the one-jump vector
+FFF005DC	FFF00600	pad	zero fill before the next exception vector
+FFF006BC	FFF00700	pad	zero fill before the next exception vector
+FFF00738	FFF00800	data	memory test pattern 0002FFFF, base set at FFF00674
+FFF00808	FFF00900	pad	zero fill before the next exception vector
+FFF00994	FFF00A00	pad	zero fill before the next exception vector
+FFF00A34	FFF00B00	pad	zero fill before the next exception vector
+FFF00B80	FFF00C00	pad	zero fill before the next exception vector
+FFF00C08	FFF00D00	pad	zero fill before the next exception vector
+FFF00D08	FFF00E00	pad	zero fill before the next exception vector
+FFF00E08	FFF00F00	pad	zero fill before the next exception vector
+FFF00F08	FFF01000	pad	zero fill before the next exception vector
+FFF01008	FFF01100	pad	zero fill before the next exception vector
+FFF01108	FFF01200	pad	zero fill before the next exception vector
+FFF01208	FFF01300	pad	zero fill before the next exception vector
+FFF01308	FFF01400	pad	zero fill before the next exception vector
+FFF0146C	FFF01790	data	memory controller init records, read by lwzu at FFF00544
+FFF019C8	FFF02000	data	16 segment register values at FFF019C8 and float constant at FFF01A08

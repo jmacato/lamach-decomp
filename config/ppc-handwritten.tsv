@@ -1,0 +1,9 @@
+# Handwritten assembly. A function outside these ranges must obey the C calling convention.
+# start	end	reason
+00000000	000016F0	startup, exception vectors and low-memory helpers
+000BC3A8	000BD0DC	matrix library, keeps its state at r2 offsets and its frames have no back chain
+000BDEFC	000BDFDC	matrix upload, reads low memory through r2
+000BF244	000BF268	three r2 loads that return a low-memory word
+000C1CA8	000C2258	halfword copy kernels and their table dispatcher, compare into cr0
+000C60A0	000C66E0	64-bit integer and float math library
+FFF00000	FFF02000	boot code

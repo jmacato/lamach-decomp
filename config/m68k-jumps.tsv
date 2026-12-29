@@ -1,0 +1,13 @@
+# Targets of each indirect jump.
+# image	jump	first	form	count	reason
+sound	600308	60030A	step2	8	index masked with 14 at 00600300, two-byte branches
+sound	600892	600894	step4	8	index masked with 28 at 0060088A, four-byte branches
+sound	603486	603488	step4	8	index masked with 28 at 0060347E, four-byte branches
+sound	60375C	60375E	step4	8	index masked with 7 at 00603752 and shifted by 2, four-byte branches
+sound	60141E	601422	offsets	81	halfword offsets from the table
+sound	602738	60273C	offsets	16	halfword offsets from the table
+sound	602EBC	602EC0	offsets	28	halfword offsets from the table
+sound	601F46	601F48	step2	1	enters an unrolled copy, all entries are inside it
+sound	60204E	602050	step2	1	enters an unrolled clear, all entries are inside it
+sound	6023EC	6023EE	step2	1	enters an unrolled copy, all entries are inside it
+sound	6024F4	6024F6	step2	1	enters an unrolled clear, all entries are inside it

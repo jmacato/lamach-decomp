@@ -1,0 +1,11 @@
+# Entries inside a function: other code calls or jumps there, and the code before the entry also falls into it.
+# address	owner	reason
+00000148	0000012C	reads the board jumpers without the clear loop at 00000130
+000BC998	000BC97C	sets the current matrix to identity, without the stack reset before it
+000BC99C	000BC97C	sets the matrix at r3 to identity
+000BC9F0	000BC9DC	copies the matrix at r3 to the current matrix
+000BC9F4	000BC9DC	copies the matrix at r3 to the matrix at r4
+000BCA44	000BCA40	copies the translation at r3 to the matrix at r4, target of the jump at 000BCA68
+000BCF5C	000BCF50	the function before it negates f1 to f3 and falls in
+000C626C	000C6264	the function before it adds a constant to f1 and falls in
+000C6454	000C6450	the function before it adds 0x4000 to r3 and falls in

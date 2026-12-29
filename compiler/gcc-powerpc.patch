@@ -1,0 +1,93 @@
+--- a/gcc/emit-rtl.c
++++ b/gcc/emit-rtl.c
+@@ -3307,7 +3307,7 @@
+ 	  bzero ((char *) &u, sizeof u);  /* Zero any holes in a structure.  */
+ 	  u.d = i == 0 ? dconst0 : i == 1 ? dconst1 : dconst2;
+ 
+-	  bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (tem), sizeof u);
++	  CONST_DOUBLE_LOW (tem) = u.i[0], CONST_DOUBLE_HIGH (tem) = u.i[1];
+ 	  CONST_DOUBLE_MEM (tem) = cc0_rtx;
+ 	  PUT_MODE (tem, mode);
+ 
+--- a/gcc/expmed.c
++++ b/gcc/expmed.c
+@@ -4243,9 +4243,3 @@
+ 
+   return tem;
+ }
+-  emit_jump_insn ((*bcc_gen_fctn[(int) code]) (label));
+-  emit_move_insn (target, const1_rtx);
+-  emit_label (label);
+-
+-  return target;
+-}
+--- a/gcc/obstack.h
++++ b/gcc/obstack.h
+@@ -418,7 +418,7 @@
+ ({ struct obstack *__o = (OBSTACK);					\
+    if (__o->next_free + sizeof (void *) > __o->chunk_limit)		\
+      _obstack_newchunk (__o, sizeof (void *));				\
+-   *((void **)__o->next_free)++ = ((void *)datum);			\
++   *(void **)__o->next_free = (void *)datum; __o->next_free += sizeof (void *);			\
+    (void) 0; })
+ 
+ # define obstack_int_grow(OBSTACK,datum)				\
+--- a/gcc/real.h
++++ b/gcc/real.h
+@@ -418,7 +418,7 @@
+ 
+ #define REAL_VALUE_FROM_CONST_DOUBLE(to, from)		\
+ do { union real_extract u;				\
+-     bcopy ((char *) &CONST_DOUBLE_LOW ((from)), (char *) &u, sizeof u); \
++     u.i[0] = CONST_DOUBLE_LOW (from), u.i[1] = CONST_DOUBLE_HIGH (from); \
+      to = u.d; } while (0)
+ 
+ /* Return a CONST_DOUBLE with value R and mode M.  */
+--- a/gcc/tree.h
++++ b/gcc/tree.h
+@@ -1827,3 +1827,15 @@
+ 
+ /* Pop the obstack selection stack.  */
+ extern void pop_obstacks PROTO((void));
++
++extern void error (char *, ...);
++extern void error_with_decl (tree, char *, ...);
++extern void error_with_file_and_line (char *, int, char *, ...);
++extern void fatal (char *, ...);
++extern void pedwarn (char *, ...);
++extern void pedwarn_with_decl (tree, char *, ...);
++extern void pedwarn_with_file_and_line (char *, int, char *, ...);
++extern void sorry (char *, ...);
++extern void warning (char *, ...);
++extern void warning_with_decl (tree, char *, ...);
++extern void warning_with_file_and_line (char *, int, char *, ...);
+--- a/gcc/varasm.c
++++ b/gcc/varasm.c
+@@ -2115,7 +2115,7 @@
+   rtl_in_saveable_obstack ();
+   r = rtx_alloc (CONST_DOUBLE);
+   PUT_MODE (r, mode);
+-  bcopy ((char *) &u, (char *) &CONST_DOUBLE_LOW (r), sizeof u);
++  CONST_DOUBLE_LOW (r) = u.i[0], CONST_DOUBLE_HIGH (r) = u.i[1];
+   pop_obstacks ();
+ 
+   /* Don't touch const_double_chain in nested function; see force_const_mem.
+@@ -3092,8 +3092,7 @@
+       if (GET_MODE (x) != VOIDmode)
+ 	{
+ 	  value->mode = GET_MODE (x);
+-	  bcopy ((char *) &CONST_DOUBLE_LOW (x),
+-		 (char *) &value->un.du, sizeof value->un.du);
++	  ((int *) &value->un.du)[0] = CONST_DOUBLE_LOW (x), ((int *) &value->un.du)[1] = CONST_DOUBLE_HIGH (x);
+ 	}
+       else
+ 	{
+@@ -3493,7 +3492,7 @@
+ 	  if (GET_CODE (x) != CONST_DOUBLE)
+ 	    abort ();
+ 
+-	  bcopy ((char *) &CONST_DOUBLE_LOW (x), (char *) &u, sizeof u);
++	  u.i[0] = CONST_DOUBLE_LOW (x), u.i[1] = CONST_DOUBLE_HIGH (x);
+ 	  assemble_real (u.d, pool->mode);
+ 	  break;
+ 
